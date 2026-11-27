@@ -10,7 +10,7 @@ Jokemon is a React web app with an Express API and a Supabase client.
 
 ## Run with Docker
 
-Start Docker Desktop, or install Docker Engine with the Docker Compose plugin. Use Linux containers on Windows. Docker handles the Node.js installation and package dependencies for both apps.
+Start Docker Desktop, or install Docker Engine with Docker Compose 2.20.0 or later. Use Linux containers on Windows. Docker handles the Node.js installation and package dependencies for both apps.
 
 From the repository root, create the local configuration files if they do not already exist.
 
@@ -21,10 +21,10 @@ cp backend/.env.example backend/.env
 
 In PowerShell, use `Copy-Item` in place of `cp`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `frontend/.env.local` to the values from your Supabase project. Set any backend Supabase credentials in `backend/.env`. Keep the Supabase secret key in the backend file. Vite embeds `VITE_*` values in browser assets at build time. Supabase runs separately from this Compose stack.
 
-Build and start both services in the background.
+Build and start both services. Compose automatically reads `frontend/.env.local` for the frontend build and `backend/.env` for the API.
 
 ```sh
-docker compose --env-file frontend/.env.local up --build --wait
+docker compose up --build
 ```
 
 | Service | URL |
@@ -35,12 +35,12 @@ docker compose --env-file frontend/.env.local up --build --wait
 Both ports bind to loopback on the Docker host. The API health check should return HTTP 200 with `"status":"ok"`. Keep `FRONTEND_URL=http://localhost:5173` in `backend/.env` for the default frontend origin. The frontend’s `VITE_API_URL` is a browser-facing URL and defaults to `http://localhost:3000`.
 
 ```sh
-docker compose --env-file frontend/.env.local ps
-docker compose --env-file frontend/.env.local logs -f
-docker compose --env-file frontend/.env.local down
+docker compose ps
+docker compose logs -f
+docker compose down
 ```
 
-Use `ps` to check service status, `logs -f` to follow logs, and `down` to stop and remove the containers. If a host port is already in use, stop the process using it or update the published port in `compose.yaml` and its corresponding browser-facing URL in the environment files. The API listens on port `3000` inside its container.
+Use `ps` to check service status, `logs -f` to follow logs, and `down` to stop and remove the containers. The startup command shows service logs in the current terminal. Add `--wait` to start in the background and wait for the API health check. If a host port is already in use, stop the process using it or update the published port in `compose.frontend.yaml` for the frontend or `compose.yaml` for the API, then update the corresponding browser-facing URL in the environment files. The API listens on port `3000` inside its container.
 
 Run the startup command again after changing source files or frontend environment values. Compose serves compiled builds. For hot reload, use the local development commands below.
 
