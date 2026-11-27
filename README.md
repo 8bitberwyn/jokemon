@@ -1,12 +1,48 @@
 # Jokemon
 
-[Add a short project description here.]
+Jokemon is a React web app with an Express API and a Supabase client.
 
 ## Current setup
 
 - `frontend/` contains a React and TypeScript app scaffolded with Vite, with a Supabase client configured through environment variables.
 - `backend/` contains an Express and TypeScript API with a `GET /api/health` endpoint.
 - Both apps include `.env.example` templates. Local environment files are ignored by Git.
+
+## Run with Docker
+
+Start Docker Desktop, or install Docker Engine with the Docker Compose plugin. Use Linux containers on Windows. Docker handles the Node.js installation and package dependencies for both apps.
+
+From the repository root, create the local configuration files if they do not already exist.
+
+```sh
+cp frontend/.env.example frontend/.env.local
+cp backend/.env.example backend/.env
+```
+
+In PowerShell, use `Copy-Item` in place of `cp`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `frontend/.env.local` to the values from your Supabase project. Set any backend Supabase credentials in `backend/.env`. Keep the Supabase secret key in the backend file. Vite embeds `VITE_*` values in browser assets at build time. Supabase runs separately from this Compose stack.
+
+Build and start both services in the background.
+
+```sh
+docker compose --env-file frontend/.env.local up --build --wait
+```
+
+| Service | URL |
+| --- | --- |
+| Frontend | `http://localhost:5173` |
+| API health check | `http://localhost:3000/api/health` |
+
+Both ports bind to loopback on the Docker host. The API health check should return HTTP 200 with `"status":"ok"`. Keep `FRONTEND_URL=http://localhost:5173` in `backend/.env` for the default frontend origin. The frontend’s `VITE_API_URL` is a browser-facing URL and defaults to `http://localhost:3000`.
+
+```sh
+docker compose --env-file frontend/.env.local ps
+docker compose --env-file frontend/.env.local logs -f
+docker compose --env-file frontend/.env.local down
+```
+
+Use `ps` to check service status, `logs -f` to follow logs, and `down` to stop and remove the containers. If a host port is already in use, stop the process using it or update the published port in `compose.yaml` and its corresponding browser-facing URL in the environment files. The API listens on port `3000` inside its container.
+
+Run the startup command again after changing source files or frontend environment values. Compose serves compiled builds. For hot reload, use the local development commands below.
 
 ## Local development
 
@@ -35,3 +71,6 @@ Run each app in a separate terminal from the repository root.
 - Added the frontend Supabase client and the backend health endpoint.
 - Added environment variable templates for both apps and Git ignore rules for local environment files.
 - Documented local setup and startup commands.
+- Added a Docker Compose stack for the frontend and API with an API health check and loopback-only host ports.
+- Added multi-stage Docker builds. The frontend builds with Vite and runs in Nginx with client-side route fallback. The backend builds with TypeScript and runs as a non-root Node.js user with production dependencies.
+- Added a Docker build context ignore file for local credentials, dependencies, and build output.
