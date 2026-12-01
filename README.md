@@ -46,9 +46,9 @@ Run the startup command again after changing source files or frontend environmen
 
 ## Local development
 
-Use Node.js 24 LTS. Copy `frontend/.env.example` to `frontend/.env.local` and `backend/.env.example` to `backend/.env`. Fill in the Supabase values for your project.
+Use Node.js 26.14.0 LTS with npm 12.2.3. The repository pins Node in `.node-version` for compatible version managers. On Windows, reopen the IDE and terminals after a system installation so they pick up the updated PATH. Check the active versions with `node -v` and `npm -v`, and use `where.exe node` and `where.exe npm` to see which installations Windows finds. Copy `frontend/.env.example` to `frontend/.env.local` and `backend/.env.example` to `backend/.env`. Fill in the Supabase values for your project.
 
-From the repository root, install dependencies for all three packages. The root package provides the Supabase client dependency used by the frontend.
+From the repository root, install dependencies for all three packages.
 
 ```sh
 npm ci
@@ -56,7 +56,9 @@ npm --prefix frontend ci
 npm --prefix backend ci
 ```
 
-Run each app in a separate terminal from the repository root.
+Run `npm run dev` from the repository root to start both apps, or use the individual commands below.
+
+If PowerShell blocks `npm.ps1`, use `npm.cmd run dev`. The same `npm.cmd` launcher works for the other npm commands below.
 
 | App | Command | Default URL |
 | --- | --- | --- |

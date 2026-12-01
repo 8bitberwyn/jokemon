@@ -1,4 +1,7 @@
-FROM node:24-bookworm-slim AS build
+FROM node:26.14.0-bookworm-slim AS node-runtime
+RUN npm install --global npm@12.2.3
+
+FROM node-runtime AS build
 WORKDIR /app
 
 COPY backend/package.json backend/package-lock.json ./
@@ -7,7 +10,7 @@ COPY backend/tsconfig.json ./
 COPY backend/src/ ./src/
 RUN npm run build && npm prune --omit=dev
 
-FROM node:24-bookworm-slim
+FROM node-runtime
 WORKDIR /app
 
 ENV NODE_ENV=production

@@ -1,0 +1,112 @@
+@import "../index.css";
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+  background-color: #f1f5f9;
+
+  --color-primary: #fbbf24;
+  --color-navbar: #182338;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  background-color: var(--color-navbar);
+  color: white;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-link {
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.nav-link:hover {
+  background-color: #334155;
+}
+
+.nav-link.active {
+  background-color: #334155;
+  color: var(--color-primary);
+}
+
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-container {
+    padding: 16px;
+  }
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.jokemon-card {
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  transition: transform 0.15s;
+}
+
+.jokemon-card:hover {
+  transform: translateY(-3px);
+}
