@@ -21,6 +21,14 @@ const mockJokemons = [
   },
 ];
 
+const images = Object.entries(
+  import.meta.glob("/src/assets/**/*.{png,jpg,jpeg,webp,gif,svg}", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  })
+);
+
 export default function CollectionPage() {
   return (
     <section>
@@ -37,6 +45,20 @@ export default function CollectionPage() {
             <p>{jokemon.rarity}</p>
             <p>Level {jokemon.level}</p>
           </Link>
+        ))}
+      </div>
+
+      {/* All assets images */}
+      <div className="collection-grid">
+        {images.map(([path, src]) => (
+          <div className="jokemon-card" key={path}>
+            <img
+              src={src}
+              alt={path.split("/").pop()}
+              className="jokemon-image"
+              loading="lazy"
+            />
+          </div>
         ))}
       </div>
     </section>
