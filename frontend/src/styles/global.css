@@ -10,15 +10,8 @@
   --color-surface: #ffffff;
   --color-text: #1e293b;
 }
-
-* {
-  box-sizing: border-box;
-}
-
 body {
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
 }
 
 a {
@@ -44,52 +37,17 @@ button:disabled {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 16px 24px;
-  background-color: var(--color-navbar);
-  color: white;
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  color: var(--color-primary);
-}
-
-.nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  padding: 4px 64px;
 }
 
 .nav-link {
   padding: 10px 14px;
   border-radius: 8px;
+  transition: transform 0.25s ease;
 }
 
 .nav-link:hover {
-  background-color: #334155;
-}
-
-.nav-link.active {
-  background-color: #334155;
-  color: var(--color-primary);
-}
-
-.page-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px;
-}
-
-@media (max-width: 600px) {
-  .navbar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .page-container {
-    padding: 16px;
-  }
+  transform: scale(115%)
 }
 
 .collection-grid {

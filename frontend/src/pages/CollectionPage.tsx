@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Home from "../assets/bg/home.png"
 
 const mockJokemons = [
   {
@@ -31,7 +32,8 @@ const images = Object.entries(
 
 export default function CollectionPage() {
   return (
-    <section>
+    <section className="fixed inset-0 -z-10 h-screen w-screen bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${Home})` }}>
       <h1>Your Collection</h1>
 
       <div className="collection-grid">
@@ -51,11 +53,11 @@ export default function CollectionPage() {
       {/* All assets images */}
       <div className="collection-grid">
         {images.map(([path, src]) => (
-          <div className="jokemon-card" key={path}>
+          <div className="jokemon-card bg-blue-500" key={path}>
             <img
               src={src}
               alt={path.split("/").pop()}
-              className="jokemon-image"
+              className="jokemon-image bg-blue-100"
               loading="lazy"
             />
           </div>
