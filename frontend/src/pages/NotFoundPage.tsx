@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
-import Home from "../assets/bg/home.png"
 
 export default function NotFoundPage() {
   return (
-    <section className="fixed inset-0 -z-10 h-screen w-screen bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: `url(${Home})` }}>
-      <h1>404 - Page Not Found</h1>
+    <section className="w-full max-w-2xl space-y-4 self-center rounded-2xl bg-white/95 p-5 shadow-lg sm:p-8">
+      <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl">404 - Page Not Found</h1>
       <p>The page you are looking for does not exist.</p>
 
-      <Link to="/">Return to Home</Link>
+      <Link to="/" className="inline-flex min-h-11 items-center rounded-lg bg-slate-100 px-3 py-2 font-semibold hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2">
+        Return to Home
+      </Link>
     </section>
   );
 }

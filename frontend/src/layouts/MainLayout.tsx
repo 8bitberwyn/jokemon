@@ -1,14 +1,11 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import PageLayout from "./PageLayout";
 
 export default function MainLayout() {
   return (
-    <>
-      <Navbar />
-
-      <main className="page-container">
-        <Outlet />
-      </main>
-    </>
+    <PageLayout header={<Navbar />}>
+      <Outlet />
+    </PageLayout>
   );
 }
