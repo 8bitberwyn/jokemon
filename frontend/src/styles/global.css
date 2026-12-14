@@ -2,7 +2,14 @@
 
 @layer base {
   body {
-    font-family: Arial, sans-serif;
+    font-family: "Pixelify Sans Variable", sans-serif;
     @apply bg-slate-100 text-slate-800;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
   }
 }

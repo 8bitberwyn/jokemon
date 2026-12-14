@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+@theme {
+  --font-game: "Pixelify Sans Variable", sans-serif;
+}
