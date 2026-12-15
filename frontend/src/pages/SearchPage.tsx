@@ -8,14 +8,18 @@ function formatDate(value: string | null) {
 export default function SearchPage() {
   const [players, setPlayers] = useState<Player[] | null>(null);
   const [query, setQuery] = useState("");
-  const [failed, setFailed] = useState(false);
+  const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
     getPlayers(controller.signal).then(
       rows => { if (!controller.signal.aborted) setPlayers(rows); },
-      () => { if (!controller.signal.aborted) setFailed(true); },
+      reason => {
+        if (!controller.signal.aborted) {
+          setError(reason instanceof Error ? reason.message : "Could not load players.");
+        }
+      },
     );
     return () => controller.abort();
   }, [attempt]);
@@ -36,11 +40,11 @@ export default function SearchPage() {
         value={query}
         onChange={event => setQuery(event.target.value)}
       />
-      {failed ? (
+      {error ? (
         <div role="alert">
-          Could not load players.{" "}
+          {error}{" "}
           <button className="font-bold underline" onClick={() => {
-            setFailed(false);
+            setError("");
             setAttempt(value => value + 1);
           }}>Retry</button>
         </div>

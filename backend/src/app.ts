@@ -22,9 +22,12 @@ const supabase = createClient(url, key, {
   },
 });
 
-app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:5173"
-}));
+const frontendUrl = process.env.FRONTEND_URL?.trim() || "http://localhost:5173";
+const frontendOrigin = new URL(
+  frontendUrl.replace(/^([\w-]+\.vercel\.app)(?=\/|$)/i, "https://$1")
+).origin;
+
+app.use(cors({ origin: frontendOrigin }));
 
 app.use(express.json());
 
