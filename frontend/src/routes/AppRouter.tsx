@@ -6,6 +6,7 @@ import {
 
 import MainLayout from "../layouts/MainLayout";
 
+import AuthCallbackPage from "../pages/AuthCallbackPage";
 import HomePage from "../pages/HomePage";
 import CollectionPage from "../pages/CollectionPage";
 import JokemonDetailsPage from "../pages/JokemonDetailsPage";
@@ -14,6 +15,7 @@ import BossesPage from "../pages/BossesPage";
 import BossDetailsPage from "../pages/BossDetailsPage";
 import ProfilePage from "../pages/ProfilePage";
 import LoginPage from "../pages/LoginPage";
+import SearchPage from "../pages/SearchPage";
 import NotFoundPage from "../pages/NotFoundPage";
 
 export default function AppRouter() {
@@ -22,6 +24,11 @@ export default function AppRouter() {
       <Routes>
         {/* Independent pages */}
         <Route path="/login" element={<LoginPage />} />
+
+        <Route
+          path="/auth/callback"
+          element={<AuthCallbackPage />}
+        />
 
         {/* Shared gameplay layout */}
         <Route path="/" element={<MainLayout />}>
@@ -50,6 +57,11 @@ export default function AppRouter() {
           <Route
             path="bosses/:id"
             element={<BossDetailsPage />}
+          />
+
+          <Route
+            path="search"
+            element={<SearchPage />}
           />
 
           <Route
